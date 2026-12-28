@@ -1,14 +1,10 @@
 package tobyspring.splearn.domain.course;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import tobyspring.splearn.domain.instructor.InstructorFixture;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class CourseTest {
@@ -17,6 +13,7 @@ class CourseTest {
     @BeforeEach
     void setup() {
         this.course = CourseFixture.createCourse();
+        this.course.updateInfo(new CourseUpdateInfo(course.getTitle(), "Description"));
     }
 
     @Test
@@ -51,6 +48,16 @@ class CourseTest {
     }
 
     @Test
+    void submitForReviewFail() {
+        var instructor = InstructorFixture.createActiveInstructor();
+        Course course = new Course(instructor, "Clean Spring 2", null);
+        
+        assertThatThrownBy(() -> course.submitForReview())
+                .isInstanceOf(IllegalStateException.class);
+
+    }
+
+    @Test
     void publish() {
         course.submitForReview();
         course.publish();
@@ -75,5 +82,13 @@ class CourseTest {
 
         assertThatThrownBy(() -> course.archive())
                 .isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    void updateInfo() {
+        course.updateInfo(new CourseUpdateInfo("Clean Spring 3", "Updated Description"));
+        
+        assertThat(course.getTitle()).isEqualTo("Clean Spring 3");
+        assertThat(course.getDetail().getDescription()).isEqualTo("Updated Description");
     }
 }

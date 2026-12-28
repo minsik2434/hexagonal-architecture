@@ -1,6 +1,8 @@
 package tobyspring.splearn.domain.instructor;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToOne;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,8 +19,6 @@ public class Instructor extends AbstractEntity {
     @OneToOne(fetch = FetchType.LAZY)
     private Member member;
 
-    @Enumerated(EnumType.STRING)
-    @Column(length = 20)
     private InstructorStatus status;
 
     public static Instructor apply(Member member) {
