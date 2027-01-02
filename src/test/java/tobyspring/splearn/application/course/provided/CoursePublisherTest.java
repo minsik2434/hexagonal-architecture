@@ -8,7 +8,6 @@ import tobyspring.splearn.domain.course.CourseStatus;
 import tobyspring.support.stereotype.ApplicationServiceTest;
 import tobyspring.support.test.BaseApplicationServiceTest;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ApplicationServiceTest

@@ -1,7 +1,6 @@
 package tobyspring.splearn.application.enrollment.required;
 
 import lombok.RequiredArgsConstructor;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import tobyspring.splearn.domain.course.Course;
@@ -10,9 +9,7 @@ import tobyspring.splearn.domain.member.Member;
 import tobyspring.support.test.BaseRepositoryTest;
 
 import java.util.List;
-import java.util.Optional;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest

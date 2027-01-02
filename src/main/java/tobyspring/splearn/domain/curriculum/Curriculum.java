@@ -5,13 +5,15 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import org.springframework.util.Assert;
 import tobyspring.splearn.domain.AbstractEntity;
 import tobyspring.splearn.domain.course.Course;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+
+import static org.springframework.util.Assert.state;
 
 @Entity
 @Getter
@@ -73,7 +75,7 @@ public class Curriculum extends AbstractEntity {
     }
 
     public void removeSection(int sectionIndex) {
-        Assert.state(this.sections.size() > 1, "마지막 남은 섹션은 삭제할 수 없습니다");
+        state(this.sections.size() > 1, "마지막 남은 섹션은 삭제할 수 없습니다");
         Section removed = this.sections.remove(sectionIndex);
 
         if (sectionIndex == 0) {
@@ -95,10 +97,38 @@ public class Curriculum extends AbstractEntity {
     public void validate() {
         if (this.sections.isEmpty()) {
             throw new InvalidCurriculumException("최소한 하나의 섹션이 필요합니다");
-        };
+        }
+        ;
 
         this.sections.forEach(section -> {
             if (section.getLessons().isEmpty()) throw new InvalidCurriculumException("수업이 없는 섹션은 허용되지 않습니다");
         });
+    }
+
+    public Optional<Lesson> firstLesson() {
+        return this.allLessons().stream().findFirst();
+    }
+
+    public Optional<Lesson> nextLesson(Lesson lesson) {
+        List<Lesson> lessons = allLessons();
+
+        int index = lessons.indexOf(lesson);
+
+        state(index >= 0, "커리큘럼에 포함된 수업이 아닙니다");
+
+        if (index + 1 >= lessons.size()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(lessons.get(index + 1));
+    }
+
+    public Optional<Lesson> nextLesson(Long lessonId) {
+        Lesson lesson =  allLessons().stream().filter(
+                candidate -> lessonId.equals(candidate.getId()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("레슨을 찾을 수 없습니다"));
+
+        return nextLesson(lesson);
     }
 }

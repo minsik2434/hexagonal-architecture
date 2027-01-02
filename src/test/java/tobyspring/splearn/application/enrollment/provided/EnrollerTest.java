@@ -1,7 +1,6 @@
 package tobyspring.splearn.application.enrollment.provided;
 
 import lombok.RequiredArgsConstructor;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import tobyspring.splearn.domain.course.Course;
 import tobyspring.splearn.domain.enrollment.Enrollment;
@@ -10,7 +9,6 @@ import tobyspring.splearn.domain.member.Member;
 import tobyspring.support.stereotype.ApplicationServiceTest;
 import tobyspring.support.test.BaseApplicationServiceTest;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
