@@ -46,8 +46,8 @@ public class Section extends AbstractEntity {
         this.lessons.get(lessonIndex).updateTitle(title);
     }
 
-    public void removeLesson(int lessonIndex) {
-        this.lessons.remove(lessonIndex);
+    public Lesson removeLesson(int lessonIndex) {
+        return this.lessons.remove(lessonIndex);
     }
 
     public void moveAllLessonsTo(Section target, int insertIndex) {
@@ -57,7 +57,7 @@ public class Section extends AbstractEntity {
         }
     }
 
-    private void addLesson(int insertIndex, Lesson lesson) {
+    void addLesson(int insertIndex, Lesson lesson) {
         lesson.moveTo(this);
         this.lessons.add(insertIndex, lesson);
     }
