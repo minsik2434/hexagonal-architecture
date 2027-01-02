@@ -8,12 +8,13 @@ import lombok.ToString;
 import tobyspring.splearn.domain.AbstractEntity;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 @Entity
 @Getter
-@ToString(callSuper = true, exclude = {})
+@ToString(callSuper = true, exclude = {"curriculum", "lessons"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Section extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY)
@@ -23,11 +24,16 @@ public class Section extends AbstractEntity {
     private String title;
 
     @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Getter(AccessLevel.NONE)
     private List<Lesson> lessons = new ArrayList<>();
 
     Section(Curriculum curriculum, String title) {
         this.curriculum = curriculum;
         this.title = Objects.requireNonNull(title);
+    }
+
+    public List<Lesson> getLessons() {
+        return Collections.unmodifiableList(lessons);
     }
 
     public Lesson addLesson(String title) {

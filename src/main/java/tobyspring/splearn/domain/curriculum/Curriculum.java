@@ -8,16 +8,14 @@ import lombok.ToString;
 import tobyspring.splearn.domain.AbstractEntity;
 import tobyspring.splearn.domain.course.Course;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
+import static org.springframework.util.Assert.isTrue;
 import static org.springframework.util.Assert.state;
 
 @Entity
 @Getter
-@ToString(callSuper = true, exclude = {})
+@ToString(callSuper = true, exclude = {"sections"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Curriculum extends AbstractEntity {
 
@@ -25,6 +23,7 @@ public class Curriculum extends AbstractEntity {
     private Course course;
 
     @OneToMany(mappedBy = "curriculum", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @Getter(AccessLevel.NONE)
     private List<Section> sections = new ArrayList<>();
 
     public Curriculum(Course course) {
@@ -114,7 +113,7 @@ public class Curriculum extends AbstractEntity {
 
         int index = lessons.indexOf(lesson);
 
-        state(index >= 0, "커리큘럼에 포함된 수업이 아닙니다");
+        isTrue(index >= 0, "커리큘럼에 포함된 수업이 아닙니다");
 
         if (index + 1 >= lessons.size()) {
             return Optional.empty();
@@ -130,5 +129,9 @@ public class Curriculum extends AbstractEntity {
                 .orElseThrow(() -> new IllegalArgumentException("레슨을 찾을 수 없습니다"));
 
         return nextLesson(lesson);
+    }
+
+    public List<Section> getSections() {
+        return Collections.unmodifiableList(sections);
     }
 }
